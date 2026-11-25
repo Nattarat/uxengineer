@@ -4,6 +4,13 @@ import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import NextLink from "next/link";
+
+const sections = [
+  { href: "/vmp", label: "VMP" },
+  { href: "/cmp", label: "CMP" },
+  { href: "/bms", label: "BMS" },
+];
 
 const invertInDark = {
   "@media (prefers-color-scheme: dark)": { filter: "invert(1)" },
@@ -102,6 +109,14 @@ export default function Home() {
             </Link>{" "}
             center.
           </Typography>
+        </Stack>
+
+        <Stack component="nav" direction="row" spacing={3}>
+          {sections.map(({ href, label }) => (
+            <NextLink key={href} href={href}>
+              <Typography color="primary">{label}</Typography>
+            </NextLink>
+          ))}
         </Stack>
 
         <Stack
